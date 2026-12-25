@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#14533c">
+<title>Nyckelskåpet</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head><body>
+<h1>Nyckelskåpet</h1>
+
+<section id="gate">
+<p id="gateText"></p>
+<input id="pw" type="password" placeholder="Huvudlösenord" autocomplete="off">
+<input id="pw2" type="password" placeholder="Upprepa huvudlösenordet" autocomplete="off">
+<button id="open">Öppna</button>
+<label class="file">Läs in säkerhetskopia<input id="imp" type="file" accept=".json,application/json"></label>
+</section>
+
+<section id="vault" hidden>
+<input id="q" type="search" placeholder="Sök ställe" autocomplete="off">
+<button id="add">Lägg till ställe</button>
+<ul id="list"></ul>
+<button id="exp" class="alt">Spara säkerhetskopia</button>
+<button id="lockBtn" class="alt">Lås</button>
+</section>
+
+<dialog id="dlg">
+<input id="site" placeholder="Ställe, t.ex. Netflix" autocomplete="off">
+<input id="user" placeholder="Användarnamn eller e-post" autocomplete="off">
+<label>Längd <input id="len" type="number" min="8" max="64" value="20"></label>
+<label><input id="sym" type="checkbox" checked> Använd specialtecken</label>
+<button id="save">Spara</button><button id="cancel" class="alt">Avbryt</button>
+</dialog>
+
+<p id="msg" role="status"></p>
+<script src="app.js"></script>
+</body></html>
