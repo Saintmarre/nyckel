@@ -132,3 +132,20 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('storage',lock);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 gate();
+let openName=null;
+function decorate(){
+  for(const li of $('list').children){
+    const h=li.querySelector('h2');if(!h)continue;
+    li.dataset.l=h.textContent[0].toUpperCase();
+    const main=li.querySelector('button:not(.alt)');if(main)main.classList.add('main');
+    const pending=[...li.querySelectorAll('button')].some(b=>b.textContent==='Bytet gick igenom');
+    li.classList.toggle('open',pending||h.textContent===openName);
+  }
+}
+new MutationObserver(decorate).observe($('list'),{childList:true});
+$('list').addEventListener('click',e=>{
+  const li=e.target.closest('li');
+  if(!li||!li.dataset.l||e.target.closest('button,code'))return;
+  const name=li.querySelector('h2').textContent;
+  openName=openName===name?null:name;decorate();
+});
